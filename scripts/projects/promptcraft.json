@@ -1,0 +1,42 @@
+{
+  "slug": "promptcraft",
+  "title": "PromptCraft",
+  "subtitle": "A Claude skill that turns a one-line request into a reviewed, ready-to-paste prompt",
+  "description": "Tell it what you want in one sentence. It asks only about what is really missing, builds a complete prompt, has five advisors review it, and hands back one prompt to copy. Works in Hebrew and English, for chat prompts and for building apps with Claude Code.",
+  "problem": "Most people don't know what Claude needs to hear, so they get a so-so answer and spend several rounds fixing it. I wanted the right result on the first try, without a long conversation or wasted tokens.",
+  "approach": "A Claude Code skill written as instructions and reference files: a checklist finds the gaps, a template builds the prompt, and an advisor rubric reviews it. It asks one round of at most five questions, each with a default, so the user can just answer \"ok\".",
+  "keyDecisions": [
+    "One round of questions, each with a default: the skill asks only what would change the result if guessed wrong.",
+    "Two modes with their own checklist and template: chat prompts, and code prompts for building apps with Claude Code.",
+    "Five advisors (Clarity, Completeness, Goal-fit, Constraints, Token economy) review in one cheap pass; \"deep review\" runs each as a separate subagent that reads the draft fresh.",
+    "Hebrew is first-class: natural Hebrew rather than translated English, and gender-neutral wording until the user states a form.",
+    "The skill never writes files: it reuses preferences saved in Claude's memory instead of asking again, and only offers to save new ones."
+  ],
+  "architecture": [
+    {
+      "step": "Intake",
+      "detail": "Detect the language and pick chat or code mode"
+    },
+    {
+      "step": "Gap analysis",
+      "detail": "Up to 5 questions, each with a default"
+    },
+    {
+      "step": "Build",
+      "detail": "Fill the mode's prompt template"
+    },
+    {
+      "step": "Advisor review",
+      "detail": "Five advisors, inline or as subagents"
+    },
+    {
+      "step": "Deliver",
+      "detail": "One copyable prompt plus short notes"
+    }
+  ],
+  "tags": ["Claude Code", "Agent Skills", "Prompt engineering", "Subagents", "Hebrew & English"],
+  "repoUrl": "https://github.com/CoralBareket/promptcraft",
+  "demoUrl": "",
+  "order": 1,
+  "published": true
+}
